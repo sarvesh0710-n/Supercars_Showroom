@@ -1,0 +1,51 @@
+make,model,year,engine_size,horsepower,torque,acceleration,top_speed,price,category,origin,color,mileage,status
+Ferrari,488 GTB,2022,3.9,660,560,3.0,205,330000,Supercar,Italy,Rosso Corsa,120,Available
+Ferrari,SF90 Stradale,2023,4.0,986,590,2.5,211,625000,Hypercar,Italy,Giallo Modena,80,Available
+Ferrari,F8 Tributo,2022,3.9,710,568,2.9,211,280000,Supercar,Italy,Blu Pozzi,200,Available
+Ferrari,Roma,2023,3.9,612,561,3.4,199,222000,GT,Italy,Grigio Titanio,150,On Display
+Ferrari,812 Superfast,2021,6.5,789,530,2.9,211,340000,GT,Italy,Rosso Scuderia,310,Available
+Ferrari,Portofino M,2022,3.9,612,561,3.5,199,215000,Convertible,Italy,Azzurro California,90,Reserved
+Ferrari,LaFerrari,2015,6.3,950,664,2.4,217,3500000,Hypercar,Italy,Rosso Corsa,40,Sold
+Ferrari,Daytona SP3,2023,6.5,840,514,2.85,211,2250000,Hypercar,Italy,Rosso Magma,10,Available
+Lamborghini,Huracan EVO,2022,5.2,631,443,2.9,202,287000,Supercar,Italy,Giallo Belenus,180,Available
+Lamborghini,Aventador SVJ,2021,6.5,770,531,2.8,217,573000,Supercar,Italy,Verde Mantis,220,Available
+Lamborghini,Urus,2023,4.0,650,627,3.6,190,230000,SUV,Italy,Nero Noctis,500,Available
+Lamborghini,Sian FKP 37,2021,6.5,819,531,2.8,217,3600000,Hypercar,Italy,Oro Electrum,15,Sold
+Lamborghini,Huracan STO,2022,5.2,631,443,3.0,193,327000,Track,Italy,Arancio Borealis,95,Available
+Lamborghini,Revuelto,2024,6.5,1001,535,2.5,217,600000,Hypercar,Italy,Rosso Efesto,5,Reserved
+Bugatti,Chiron,2022,8.0,1500,1180,2.4,261,3200000,Hypercar,France,Nocturne Black,80,Available
+Bugatti,Veyron 16.4,2015,8.0,1200,1106,2.5,253,1900000,Hypercar,France,Pearl White,410,Sold
+Bugatti,Divo,2020,8.0,1500,1180,2.4,236,5800000,Hypercar,France,Graphite Grey,30,Sold
+Bugatti,Chiron Super Sport,2022,8.0,1578,1180,2.3,273,3900000,Hypercar,France,Deep Black,20,Available
+Bugatti,Bolide,2024,8.0,1825,1364,2.17,310,4700000,Track,France,Carbon Blue,0,Reserved
+McLaren,720S,2022,4.0,710,568,2.8,212,315000,Supercar,UK,Papaya Spark,160,Available
+McLaren,P1,2015,3.8,903,664,2.8,217,1380000,Hypercar,UK,Volcano Orange,95,Sold
+McLaren,Artura,2023,3.0,671,531,3.0,205,237000,Supercar,UK,Flux Orange,70,Available
+McLaren,765LT,2022,4.0,755,590,2.7,205,358000,Track,UK,Storm Grey,110,Available
+McLaren,Elva,2022,4.0,804,590,2.8,203,1690000,Roadster,UK,Volcano Orange,25,Available
+McLaren,Senna,2020,4.0,789,590,2.7,208,1000000,Track,UK,Memphis Red,55,Sold
+Porsche,911 GT3 RS,2023,4.0,518,346,3.2,184,230000,Track,Germany,Guards Red,200,Available
+Porsche,Taycan Turbo S,2023,Electric,750,774,2.6,162,187000,EV,Germany,Frozen Blue,300,Available
+Porsche,918 Spyder,2015,4.6,887,944,2.6,214,1700000,Hypercar,Germany,Liquid Metal Chrome,120,Sold
+Porsche,Carrera GT,2004,5.7,612,435,3.9,205,1200000,Supercar,Germany,Fayence Yellow,8500,Available
+Porsche,911 Turbo S,2023,3.8,640,590,2.6,205,210000,Supercar,Germany,Gentian Blue,180,Available
+Koenigsegg,Jesko,2023,5.0,1600,1106,2.5,300,2800000,Hypercar,Sweden,Ghost White,10,Available
+Koenigsegg,Regera,2022,5.0,1500,2000,2.7,255,1900000,Hypercar,Sweden,Carbon Black,20,Reserved
+Koenigsegg,Agera RS,2017,5.0,1341,1011,2.8,278,2500000,Hypercar,Sweden,Polar White,180,Sold
+Koenigsegg,CC850,2023,5.0,1385,1011,2.9,290,3700000,Hypercar,Sweden,Racing Green,5,Available
+Pagani,Huayra BC,2017,6.0,789,811,3.3,238,2800000,Hypercar,Italy,Tricolore,60,Sold
+Pagani,Zonda R,2010,6.0,750,523,3.4,233,1700000,Track,Italy,Silver,200,Available
+Pagani,Utopia,2023,6.0,864,811,3.0,230,2200000,Hypercar,Italy,Bianco,8,Available
+Rimac,Nevera,2023,Electric,1914,1741,1.85,258,2400000,Hypercar,Croatia,Midnight Blue,15,Available
+Aston Martin,DB11,2022,5.2,630,516,3.7,200,205000,GT,UK,Skyfall Silver,280,Available
+Aston Martin,Valhalla,2024,4.0,937,738,2.5,217,768000,Hypercar,UK,Lunar White,0,Reserved
+Aston Martin,One-77,2012,7.3,750,553,3.5,220,1850000,Supercar,UK,Quantum Silver,400,Sold
+Aston Martin,DBS Superleggera,2022,5.2,715,664,3.4,211,316000,GT,UK,Onyx Black,150,Available
+Bentley,Continental GT Speed,2023,6.0,650,664,3.6,208,245000,GT,UK,Moroccan Blue,320,Available
+Bentley,Bacalar,2022,6.0,659,664,3.7,208,1900000,Roadster,UK,Verdant,18,Sold
+Rolls-Royce,Wraith,2022,6.6,624,605,4.4,155,340000,GT,UK,Arctic White,190,Available
+Rolls-Royce,Ghost,2023,6.75,563,627,4.6,155,375000,Sedan,UK,Salamanca Blue,240,On Display
+Mercedes-AMG,GT Black Series,2022,4.0,730,590,3.2,202,335000,Track,Germany,AMG Obsidian Black,140,Available
+Mercedes-AMG,One,2023,1.6,1063,738,2.7,217,2700000,Hypercar,Germany,High-Tech Silver,10,Available
+BMW,M8 Competition,2023,4.4,617,553,3.0,190,135000,GT,Germany,Frozen Brooklyn Grey,350,Available
+Audi,R8 V10 Plus,2022,5.2,620,428,3.2,205,208000,Supercar,Germany,Suzuka Grey,280,Available

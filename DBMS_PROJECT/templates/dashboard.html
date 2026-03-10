@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>APEX Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <span class="logo-text">APEX</span>
+    <span class="logo-tag">Showroom</span>
+  </div>
+
+  <div class="user-card">
+    <div class="user-avatar">{{ user.name[0].upper() }}</div>
+    <div class="user-info">
+      <div class="user-name">{{ user.name }}</div>
+      <div class="user-role role-{{ user.role }}">{{ user.role.upper() }}</div>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a class="nav-item active" data-tab="overview">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+      Overview
+    </a>
+    <a class="nav-item" data-tab="inventory">
+      <svg viewBox="0 0 24 24"><path d="M1 3h22M1 9h22M1 15h22M1 21h22"/></svg>
+      Inventory
+    </a>
+    {% if user.role in ['admin','manager'] %}
+    <a class="nav-item" data-tab="analytics">
+      <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      Analytics
+    </a>
+    <a class="nav-item" data-tab="sales">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      Sales
+    </a>
+    <a class="nav-item" data-tab="bookings">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      Bookings
+    </a>
+    {% endif %}
+    {% if user.role == 'admin' %}
+    <a class="nav-item" data-tab="users">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Users
+    </a>
+    {% endif %}
+    {% if user.role in ['admin','manager'] %}
+    <a class="nav-item" data-tab="addcar">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      Add Vehicle
+    </a>
+    {% endif %}
+  </nav>
+
+  <div class="sidebar-bottom">
+    <a href="/showroom" class="nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      Showroom
+    </a>
+    <a href="/logout" class="nav-item logout">
+      <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Logout
+    </a>
+  </div>
+</aside>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-title" id="topbar-title">Overview</div>
+  <div class="topbar-right">
+    <div class="alert-btn" onclick="toggleAlerts()">
+      <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span class="alert-count" id="alert-count">0</span>
+    </div>
+    <div class="topbar-user">{{ user.name }}</div>
+  </div>
+</div>
+
+<!-- ALERTS DROPDOWN -->
+<div class="alerts-panel" id="alerts-panel">
+  <div class="alerts-header">Notifications</div>
+  <div id="alerts-list"></div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- ── OVERVIEW ── -->
+<div class="tab active" id="tab-overview">
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-ico">🚗</div><div class="kpi-val" id="kv-total">—</div><div class="kpi-lbl">Total Fleet</div></div>
+    <div class="kpi accent"><div class="kpi-ico">✅</div><div class="kpi-val" id="kv-avail">—</div><div class="kpi-lbl">Available</div></div>
+    <div class="kpi"><div class="kpi-ico">💰</div><div class="kpi-val" id="kv-rev">—</div><div class="kpi-lbl">Total Revenue</div></div>
+    <div class="kpi"><div class="kpi-ico">📋</div><div class="kpi-val" id="kv-book">—</div><div class="kpi-lbl">Pending Bookings</div></div>
+  </div>
+  <div class="dash-grid">
+    <div class="dash-card wide">
+      <div class="card-head"><h3>Recent Sales</h3></div>
+      <table class="mini-table" id="recent-sales-table">
+        <thead><tr><th>Invoice</th><th>Vehicle</th><th>Buyer</th><th>Amount</th><th>Date</th><th>Rep</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="dash-card">
+      <div class="card-head"><h3>Status Breakdown</h3></div>
+      <canvas id="ov-status-chart"></canvas>
+    </div>
+    <div class="dash-card">
+      <div class="card-head"><h3>Top Categories</h3></div>
+      <canvas id="ov-cat-chart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- ── INVENTORY ── -->
+<div class="tab" id="tab-inventory">
+  <div class="tab-toolbar">
+    <input id="inv-search" type="text" class="tb-input" placeholder="Search make, model, color…"/>
+    <select id="inv-make" class="tb-select"><option value="">All Makes</option></select>
+    <select id="inv-status" class="tb-select">
+      <option value="">All Status</option>
+      <option>Available</option><option>Sold</option><option>Reserved</option><option>On Display</option>
+    </select>
+    <select id="inv-cat" class="tb-select"><option value="">All Categories</option></select>
+    <button class="btn btn-gold" onclick="exportXLSX()">⬇ XLSX</button>
+  </div>
+  <div class="tbl-wrap">
+    <table id="inv-table">
+      <thead><tr>
+        <th data-col="id">#</th>
+        <th data-col="make">Make</th>
+        <th data-col="model">Model</th>
+        <th data-col="year">Year</th>
+        <th>Origin</th>
+        <th data-col="horsepower">HP</th>
+        <th data-col="acceleration">0-60</th>
+        <th data-col="top_speed">Top Speed</th>
+        <th data-col="price">Price</th>
+        <th>Color</th>
+        <th data-col="status">Status</th>
+        <th>Actions</th>
+      </tr></thead>
+      <tbody id="inv-body"><tr><td colspan="12" class="tbl-empty">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── ANALYTICS ── -->
+<div class="tab" id="tab-analytics">
+  <div class="charts-grid">
+    <div class="chart-card"><h3>Inventory by Make</h3><canvas id="ch-make"></canvas></div>
+    <div class="chart-card"><h3>Price Distribution</h3><canvas id="ch-price"></canvas></div>
+    <div class="chart-card wide"><h3>Top 6 by Horsepower</h3><canvas id="ch-hp"></canvas></div>
+    <div class="chart-card"><h3>Status Overview</h3><canvas id="ch-status"></canvas></div>
+    <div class="chart-card"><h3>Category Breakdown</h3><canvas id="ch-cat"></canvas></div>
+  </div>
+</div>
+
+<!-- ── SALES ── -->
+<div class="tab" id="tab-sales">
+  <div class="tbl-wrap">
+    <table id="sales-table">
+      <thead><tr><th>Invoice</th><th>Vehicle</th><th>Year</th><th>Buyer</th><th>Sale Price</th><th>Date</th><th>Rep</th><th>Action</th></tr></thead>
+      <tbody id="sales-body"><tr><td colspan="8" class="tbl-empty">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── BOOKINGS ── -->
+<div class="tab" id="tab-bookings">
+  <div class="tbl-wrap">
+    <table id="book-table">
+      <thead><tr><th>#</th><th>Customer</th><th>Email</th><th>Phone</th><th>Vehicle</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="book-body"><tr><td colspan="8" class="tbl-empty">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── USERS ── -->
+<div class="tab" id="tab-users">
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Joined</th></tr></thead>
+      <tbody id="users-body"><tr><td colspan="5" class="tbl-empty">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ── ADD VEHICLE ── -->
+<div class="tab" id="tab-addcar">
+  <div class="form-card">
+    <input type="hidden" id="edit-id"/>
+    <div class="form-grid">
+      <div class="fg"><label>Make</label><input id="f-make" placeholder="Ferrari"/></div>
+      <div class="fg"><label>Model</label><input id="f-model" placeholder="488 GTB"/></div>
+      <div class="fg"><label>Year</label><input id="f-year" type="number" value="2023"/></div>
+      <div class="fg"><label>Engine Size</label><input id="f-engine" placeholder="3.9"/></div>
+      <div class="fg"><label>Horsepower</label><input id="f-hp" type="number" placeholder="660"/></div>
+      <div class="fg"><label>Torque (lb-ft)</label><input id="f-torque" type="number" placeholder="560"/></div>
+      <div class="fg"><label>0-60 (sec)</label><input id="f-acc" type="number" step=".1" placeholder="3.0"/></div>
+      <div class="fg"><label>Top Speed (mph)</label><input id="f-ts" type="number" placeholder="205"/></div>
+      <div class="fg"><label>Price ($)</label><input id="f-price" type="number" placeholder="330000"/></div>
+      <div class="fg"><label>Category</label>
+        <select id="f-cat"><option>Supercar</option><option>Hypercar</option><option>GT</option><option>Track</option><option>Roadster</option><option>SUV</option><option>Sedan</option><option>Convertible</option><option>EV</option></select>
+      </div>
+      <div class="fg"><label>Origin</label><input id="f-origin" placeholder="Italy"/></div>
+      <div class="fg"><label>Color</label><input id="f-color" placeholder="Rosso Corsa"/></div>
+      <div class="fg"><label>Mileage</label><input id="f-mileage" type="number" value="0"/></div>
+      <div class="fg"><label>Status</label>
+        <select id="f-status"><option>Available</option><option>Reserved</option><option>On Display</option><option>Sold</option></select>
+      </div>
+      <div class="fg"><label>Added Date</label><input id="f-date" type="date"/></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-gold" onclick="submitCar()">Save Vehicle</button>
+      <button class="btn btn-ghost" onclick="resetForm()">Reset</button>
+    </div>
+    <div id="form-msg" class="form-msg"></div>
+  </div>
+</div>
+
+</main>
+
+<!-- CAR DETAIL MODAL -->
+<div class="modal-ov" id="modal" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <div class="modal-head" id="modal-head"></div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<!-- INVOICE MODAL -->
+<div class="modal-ov" id="inv-modal" onclick="closeInvModal(event)">
+  <div class="modal-box wide-modal">
+    <button class="modal-x" onclick="closeInvModal()">✕</button>
+    <div id="invoice-content"></div>
+    <div style="text-align:center;margin-top:24px">
+      <button class="btn btn-gold" onclick="window.print()">🖨 Print Invoice</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>const USER_ROLE = "{{ user.role }}";</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
